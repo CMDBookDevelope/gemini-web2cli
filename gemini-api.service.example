@@ -1,0 +1,18 @@
+[Unit]
+Description=Gemini Web API (Multi-Profile OpenAI-compatible Server)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=your-user
+Group=your-user
+WorkingDirectory=/home/your-user/.local/share/gemini-api
+ExecStart=/home/your-user/.venvs/gemini-webapi/bin/python -m uvicorn server:app --host 0.0.0.0 --port 8082
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

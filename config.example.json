@@ -1,0 +1,5 @@
+{
+  "api_key": "sk-replace-with-your-secret-key",
+  "firefox_profile": "/path/to/your/firefox-profile",
+  "proxy": "socks5h://127.0.0.1:7891"
+}
